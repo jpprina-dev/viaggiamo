@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Buscar un viaje", "locale": "es", "output": "flow-search-trip.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "passenger", "type": "external", "label": "Pasajero", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 318, "label": "Elegir localidades"},
+    {"from": 342, "to": 532, "label": "Resultados"}
+  ],
+  "messages": [
+    {"id": "type", "from": "passenger", "to": "web", "y": 190, "label": "Escribe una ciudad"},
+    {"id": "localities", "from": "web", "to": "api", "y": 226, "label": "searchLocalities"},
+    {"id": "suggest", "from": "api", "to": "web", "y": 262, "label": "Azul, Buenos Aires", "variant": "return"},
+    {"id": "pick", "from": "passenger", "to": "web", "y": 298, "label": "Elige y busca"},
+    {"id": "search", "from": "web", "to": "api", "y": 368, "label": "searchTrips", "variant": "emphasis"},
+    {"id": "query", "from": "api", "to": "db", "y": 404, "label": "Similitud > 0.3, ±3 días"},
+    {"id": "rows", "from": "db", "to": "api", "y": 440, "label": "Viajes activos", "variant": "return"},
+    {"id": "rank", "from": "api", "to": "web", "y": 476, "label": "Lista por relevancia", "variant": "return"},
+    {"id": "filter", "from": "web", "to": "passenger", "y": 512, "label": "Filtra precio y ordena", "variant": "return"}
+  ]
+}

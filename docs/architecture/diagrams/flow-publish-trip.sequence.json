@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Publicar un viaje", "locale": "es", "output": "flow-publish-trip.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "driver", "type": "external", "label": "Conductor", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 462, "label": "Asistente de 5 pasos"},
+    {"from": 486, "to": 676, "label": "Publicación"}
+  ],
+  "messages": [
+    {"id": "open", "from": "driver", "to": "web", "y": 190, "label": "Abre /trips/create"},
+    {"id": "vehicles", "from": "web", "to": "api", "y": 226, "label": "myVehicles"},
+    {"id": "vehicles-back", "from": "api", "to": "web", "y": 262, "label": "Vehículos activos", "variant": "return"},
+    {"id": "type", "from": "driver", "to": "web", "y": 298, "label": "Escribe origen y destino"},
+    {"id": "localities", "from": "web", "to": "api", "y": 334, "label": "searchLocalities"},
+    {"id": "loc-db", "from": "api", "to": "db", "y": 370, "label": "Busca en localities"},
+    {"id": "loc-back", "from": "api", "to": "web", "y": 406, "label": "Hasta 10 localidades", "variant": "return"},
+    {"id": "fill", "from": "driver", "to": "web", "y": 442, "label": "Fecha, asientos y precio"},
+    {"id": "create", "from": "web", "to": "api", "y": 512, "label": "createTrip", "variant": "emphasis"},
+    {"id": "check", "from": "api", "to": "db", "y": 548, "label": "Valida vehículo y localidades"},
+    {"id": "insert", "from": "api", "to": "db", "y": 584, "label": "Inserta el viaje", "variant": "emphasis"},
+    {"id": "created", "from": "api", "to": "web", "y": 620, "label": "Viaje o UNPROCESSABLE", "variant": "return"},
+    {"id": "show", "from": "web", "to": "driver", "y": 656, "label": "Muestra /trips/{id}", "variant": "return"}
+  ]
+}

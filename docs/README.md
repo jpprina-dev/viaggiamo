@@ -34,6 +34,8 @@ changes.
 ## Architecture
 
 - [System Overview](architecture/overview.md) — High-level system design and component interactions
+- [Stack y arquitectura actual](architecture/current-state.md) — Diagramas del stack, la arquitectura y el modelo de datos
+- [Flujos actuales](flows.md) — Diagramas de cada recorrido, problemas encontrados y diferencias con docs anteriores
 - [Data Model](architecture/data-model.md) — Core entities, fields, relationships, and business rules
 - [Infrastructure](architecture/infrastructure.md) — Docker services, networking, and volumes
 

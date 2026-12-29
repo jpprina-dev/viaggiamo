@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Dar de baja un viaje", "locale": "es", "output": "flow-delete-trip.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "driver", "type": "external", "label": "Conductor", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 354, "label": "Baja"},
+    {"from": 378, "to": 568, "label": "Cascada de reservas"}
+  ],
+  "messages": [
+    {"id": "trash", "from": "driver", "to": "web", "y": 190, "label": "Elimina el viaje"},
+    {"id": "confirm", "from": "web", "to": "driver", "y": 226, "label": "Avisa aceptados", "variant": "return"},
+    {"id": "delete", "from": "web", "to": "api", "y": 262, "label": "deleteTrip", "variant": "emphasis"},
+    {"id": "owner", "from": "api", "to": "db", "y": 298, "label": "Verifica al conductor", "variant": "security"},
+    {"id": "off", "from": "api", "to": "db", "y": 334, "label": "is_active = false", "variant": "emphasis"},
+    {"id": "revoke", "from": "api", "to": "db", "y": 404, "label": "pending y accepted → revoked", "variant": "emphasis"},
+    {"id": "seats", "from": "api", "to": "db", "y": 440, "label": "Devuelve asientos"},
+    {"id": "event", "from": "api", "to": "db", "y": 476, "label": "Un evento por reserva"},
+    {"id": "done", "from": "api", "to": "web", "y": 512, "label": "true", "variant": "return"},
+    {"id": "refresh", "from": "web", "to": "driver", "y": 548, "label": "Actualiza la lista", "variant": "return"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "Viaggiamo: arquitectura actual", "locale": "es", "output": "architecture.html", "quality_profile": "showcase"},
+  "layout": {"mode": "grid"},
+  "components": [
+    {"id": "web", "type": "frontend", "icon": "globe", "label": "Next.js 14", "sublabel": "Páginas y middleware", "row": 0, "col": 0},
+    {"id": "client", "type": "frontend", "icon": "mobile", "label": "App en el navegador", "sublabel": "React y graphql-request", "row": 1, "col": 0},
+    {"id": "google", "type": "external", "icon": "key", "label": "Google", "sublabel": "Identidad OAuth", "row": 2, "col": 0},
+    {"id": "context", "type": "security", "icon": "lock", "label": "Contexto", "sublabel": "JWT y sesión de base", "row": 0, "col": 1},
+    {"id": "graphql", "type": "backend", "icon": "gateway", "label": "API GraphQL", "sublabel": "FastAPI y Strawberry", "row": 1, "col": 1},
+    {"id": "resolvers", "type": "backend", "icon": "server", "label": "Resolvers", "sublabel": "Reglas por dominio", "row": 1, "col": 2},
+    {"id": "services", "type": "backend", "icon": "tool", "label": "Servicios", "sublabel": "Estados y chat", "row": 2, "col": 2},
+    {"id": "georef", "type": "external", "icon": "doc", "label": "Catálogo georef-ar", "sublabel": "CSV en el repo", "row": 0, "col": 3},
+    {"id": "db", "type": "database", "icon": "database", "label": "PostgreSQL 15", "sublabel": "Datos y catálogo", "row": 1, "col": 3},
+    {"id": "redis", "type": "database", "icon": "cache", "label": "Redis 7", "sublabel": "Provisto, sin uso", "row": 2, "col": 3}
+  ],
+  "boundaries": [
+    {"id": "backend", "kind": "region", "label": "Backend en Railway", "wraps": ["context", "graphql", "resolvers", "services"]}
+  ],
+  "connections": [
+    {"id": "web-client", "from": "web", "to": "client", "label": "Entrega la app"},
+    {"id": "client-graphql", "from": "client", "to": "graphql", "label": "POST /graphql + JWT", "variant": "emphasis"},
+    {"id": "client-google", "from": "client", "to": "google", "label": "Pide ID token", "variant": "security"},
+    {"id": "graphql-context", "from": "graphql", "to": "context", "label": "Resuelve usuario", "variant": "security"},
+    {"id": "graphql-resolvers", "from": "graphql", "to": "resolvers", "label": "Ejecuta", "variant": "emphasis"},
+    {"id": "resolvers-google", "from": "resolvers", "to": "google", "label": "Verifica token", "variant": "security"},
+    {"id": "resolvers-services", "from": "resolvers", "to": "services", "label": "Delega"},
+    {"id": "resolvers-db", "from": "resolvers", "to": "db", "label": "asyncpg", "variant": "emphasis"},
+    {"id": "georef-db", "from": "georef", "to": "db", "label": "Script de importación", "variant": "dashed"}
+  ]
+}

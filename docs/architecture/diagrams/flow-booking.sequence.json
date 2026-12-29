@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Reservar un asiento", "locale": "es", "output": "flow-booking.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "passenger", "type": "external", "label": "Pasajero", "sublabel": "Navegador"},
+    {"id": "driver", "type": "external", "label": "Conductor", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 354, "label": "Solicitud"},
+    {"from": 378, "to": 568, "label": "Decisión del conductor"},
+    {"from": 592, "to": 746, "label": "Cancelación del pasajero"}
+  ],
+  "messages": [
+    {"id": "ask", "from": "passenger", "to": "web", "y": 190, "label": "Pide asientos"},
+    {"id": "create", "from": "web", "to": "api", "y": 226, "label": "createBooking", "variant": "emphasis"},
+    {"id": "guards", "from": "api", "to": "db", "y": 262, "label": "Revisa viaje y duplicado"},
+    {"id": "insert", "from": "api", "to": "db", "y": 298, "label": "Reserva pending", "variant": "emphasis"},
+    {"id": "created", "from": "api", "to": "web", "y": 334, "label": "Pending o error", "variant": "return"},
+    {"id": "open", "from": "driver", "to": "web", "y": 404, "label": "Abre las solicitudes"},
+    {"id": "decide", "from": "web", "to": "api", "y": 440, "label": "updateBookingStatus", "variant": "emphasis"},
+    {"id": "lock", "from": "api", "to": "db", "y": 476, "label": "Bloquea reserva y viaje", "variant": "security"},
+    {"id": "audit", "from": "api", "to": "db", "y": 512, "label": "Estado, asientos y auditoría", "variant": "emphasis"},
+    {"id": "decided", "from": "api", "to": "web", "y": 548, "label": "Nuevo estado o CONFLICT", "variant": "return"},
+    {"id": "quit", "from": "passenger", "to": "web", "y": 618, "label": "Cancela"},
+    {"id": "cancel", "from": "web", "to": "api", "y": 654, "label": "cancelBooking", "variant": "emphasis"},
+    {"id": "free", "from": "api", "to": "db", "y": 690, "label": "Estado, asientos y evento"},
+    {"id": "cancelled", "from": "api", "to": "web", "y": 726, "label": "true o error", "variant": "return"}
+  ]
+}

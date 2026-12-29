@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Registro, login y sesión", "locale": "es", "output": "flow-auth.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "user", "type": "external", "label": "Usuario", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "google", "type": "security", "label": "Google", "sublabel": "OAuth"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 318, "label": "Registro con email"},
+    {"from": 342, "to": 532, "label": "Login con email"},
+    {"from": 556, "to": 782, "label": "Login con Google"},
+    {"from": 806, "to": 924, "label": "Cada pedido"}
+  ],
+  "messages": [
+    {"id": "reg-form", "from": "user", "to": "web", "y": 190, "label": "Completa el formulario"},
+    {"id": "reg-send", "from": "web", "to": "api", "y": 226, "label": "register", "variant": "emphasis"},
+    {"id": "reg-fail", "from": "api", "to": "web", "y": 262, "label": "Rechaza last_name", "variant": "security"},
+    {"id": "reg-toast", "from": "web", "to": "user", "y": 298, "label": "Error al registrarse", "variant": "return"},
+    {"id": "login-form", "from": "user", "to": "web", "y": 368, "label": "Email y contraseña"},
+    {"id": "login-send", "from": "web", "to": "api", "y": 404, "label": "login", "variant": "emphasis"},
+    {"id": "login-read", "from": "api", "to": "db", "y": 440, "label": "Busca al usuario"},
+    {"id": "login-row", "from": "db", "to": "api", "y": 476, "label": "Usuario y hash", "variant": "return"},
+    {"id": "login-token", "from": "api", "to": "web", "y": 512, "label": "JWT de 30 min o error", "variant": "return"},
+    {"id": "g-ask", "from": "web", "to": "google", "y": 582, "label": "Pide ID token", "variant": "security"},
+    {"id": "g-token", "from": "google", "to": "web", "y": 618, "label": "ID token", "variant": "return"},
+    {"id": "g-send", "from": "web", "to": "api", "y": 654, "label": "loginWithOauth", "variant": "emphasis"},
+    {"id": "g-verify", "from": "api", "to": "google", "y": 690, "label": "Verifica el token", "variant": "security"},
+    {"id": "g-upsert", "from": "api", "to": "db", "y": 726, "label": "Crea o vincula la cuenta"},
+    {"id": "g-jwt", "from": "api", "to": "web", "y": 762, "label": "JWT de 30 min", "variant": "return"},
+    {"id": "me-send", "from": "web", "to": "api", "y": 832, "label": "Bearer JWT", "variant": "emphasis"},
+    {"id": "me-load", "from": "api", "to": "db", "y": 868, "label": "Carga al usuario"},
+    {"id": "me-back", "from": "api", "to": "web", "y": 904, "label": "Datos o UNAUTHENTICATED", "variant": "return"}
+  ]
+}

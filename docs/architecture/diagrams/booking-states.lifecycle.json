@@ -1,0 +1,21 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {"title": "Estados de una reserva", "locale": "es", "output": "booking-states.html", "quality_profile": "showcase"},
+  "mainPath": ["pending", "accepted"],
+  "states": [
+    {"id": "pending", "type": "start", "label": "pending", "sublabel": "Espera al conductor", "tag": "no ocupa"},
+    {"id": "accepted", "type": "success", "label": "accepted", "sublabel": "Asiento reservado", "tag": "ocupa"},
+    {"id": "rejected", "type": "failure", "label": "rejected", "sublabel": "Solicitud rechazada", "tag": "terminal"},
+    {"id": "cancelled", "type": "neutral", "label": "cancelled", "sublabel": "Baja del pasajero", "tag": "terminal"},
+    {"id": "revoked", "type": "failure", "label": "revoked", "sublabel": "Baja del conductor", "tag": "terminal"}
+  ],
+  "transitions": [
+    {"id": "accept", "from": "pending", "to": "accepted", "label": "conductor acepta", "variant": "emphasis"},
+    {"id": "reject", "from": "pending", "to": "rejected", "label": "conductor rechaza"},
+    {"id": "withdraw", "from": "pending", "to": "cancelled", "label": "pasajero cancela"},
+    {"id": "leave", "from": "accepted", "to": "cancelled", "label": "pasajero cancela"},
+    {"id": "revoke", "from": "accepted", "to": "revoked", "label": "conductor revoca"},
+    {"id": "trip-deleted", "from": "pending", "to": "revoked", "label": "baja del viaje", "variant": "dashed"}
+  ]
+}
