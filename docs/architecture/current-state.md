@@ -22,7 +22,7 @@ Este documento muestra qué tecnologías usa Viaggiamo y cómo se conectan. Los 
 
 - **Redis** está en Compose y en la configuración, pero ningún código lo usa. El rate limit se guarda en memoria del proceso.
 - **`axios`** está instalado en el frontend, pero no se importa.
-- **Deploy:** Railway tiene su configuración en `backend/railway.json`. Vercel solo figura en el [plan de deploy](../deploy/2026-05-01-deploy-produccion.md); el estado real de ambos servicios no se verificó.
+- **Deploy:** Vercel está conectado al repo y genera un preview por cada PR. Railway tiene su configuración en `backend/railway.json`, pero no se verificó si está activo. El detalle está en el [plan de deploy](../deploy/2026-05-01-deploy-produccion.md).
 - **CI** corre en los PR y push a `main`, no en los PR a `dev`. Vitest no forma parte del CI.
 - **`frontend/Dockerfile`** instala con `npm` y sin lockfile, aunque el proyecto usa `pnpm`.
 
