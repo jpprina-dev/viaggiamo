@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {"title": "Modelo de datos", "locale": "es", "output": "data-model.html", "quality_profile": "standard"},
+  "layout": {"mode": "grid"},
+  "entities": [
+    {"id": "users", "label": "users", "tag": "cuentas", "row": 0, "col": 0, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "email", "type": "varchar", "key": "uk"}, {"name": "username", "type": "varchar", "key": "uk"}, {"name": "auth_provider", "type": "varchar"}, {"name": "status", "type": "varchar"}]},
+    {"id": "vehicles", "label": "vehicles", "tag": "cuentas", "row": 1, "col": 0, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "user_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "license_plate", "type": "varchar", "key": "uk"}, {"name": "seats", "type": "int"}, {"name": "is_active", "type": "bool"}, {"name": "deleted_at", "type": "timestamptz"}]},
+    {"id": "trips", "label": "trips", "tag": "viajes", "row": 1, "col": 1, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "driver_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "vehicle_id", "type": "int", "key": "fk", "references": "vehicles.id"}, {"name": "origin_locality_id", "type": "varchar", "key": "fk", "references": "localities.id"}, {"name": "destination_locality_id", "type": "varchar", "key": "fk", "references": "localities.id"}, {"name": "origin_name", "type": "varchar"}, {"name": "destination_name", "type": "varchar"}, {"name": "departure_time", "type": "timestamptz"}, {"name": "available_seats", "type": "int"}, {"name": "total_seats", "type": "int"}, {"name": "is_active", "type": "bool"}, {"name": "is_completed", "type": "bool"}]},
+    {"id": "localities", "label": "localities", "tag": "catálogo", "row": 3, "col": 1, "attributes": [{"name": "id", "type": "varchar", "key": "pk"}, {"name": "province_id", "type": "varchar", "key": "fk", "references": "provinces.id"}, {"name": "department_id", "type": "varchar", "key": "fk", "references": "departments.id"}, {"name": "name", "type": "varchar"}, {"name": "lat", "type": "float"}, {"name": "lng", "type": "float"}]},
+    {"id": "departments", "label": "departments", "tag": "catálogo", "row": 3, "col": 2, "attributes": [{"name": "id", "type": "varchar", "key": "pk"}, {"name": "province_id", "type": "varchar", "key": "fk", "references": "provinces.id"}, {"name": "name", "type": "varchar"}]},
+    {"id": "provinces", "label": "provinces", "tag": "catálogo", "row": 3, "col": 3, "attributes": [{"name": "id", "type": "varchar", "key": "pk"}, {"name": "name", "type": "varchar"}]},
+    {"id": "bookings", "label": "bookings", "tag": "viajes", "row": 0, "col": 1, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "trip_id", "type": "int", "key": "fk", "references": "trips.id"}, {"name": "passenger_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "seats_requested", "type": "int"}, {"name": "total_price", "type": "numeric"}, {"name": "status", "type": "enum"}]},
+    {"id": "booking_audit_logs", "label": "booking_audit_logs", "tag": "seguimiento", "row": 0, "col": 2, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "booking_id", "type": "int", "key": "fk", "references": "bookings.id"}, {"name": "actor_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "from_status", "type": "varchar"}, {"name": "to_status", "type": "varchar"}, {"name": "actor_role", "type": "enum"}]},
+    {"id": "request_decision_events", "label": "request_decision_events", "tag": "seguimiento", "row": 1, "col": 2, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "booking_id", "type": "int", "key": "fk", "references": "bookings.id"}, {"name": "actor_user_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "previous_status", "type": "varchar"}, {"name": "new_status", "type": "varchar"}, {"name": "seat_delta", "type": "int"}]},
+    {"id": "ratings", "label": "ratings", "tag": "seguimiento", "row": 2, "col": 2, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "booking_id", "type": "int", "key": "fk", "references": "bookings.id"}, {"name": "rater_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "ratee_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "score", "type": "int"}]},
+    {"id": "threads", "label": "threads", "tag": "chat", "row": 0, "col": 3, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "trip_id", "type": "int", "key": "fk", "references": "trips.id"}, {"name": "passenger_user_id", "type": "int", "key": "fk", "references": "users.id"}]},
+    {"id": "messages", "label": "messages", "tag": "chat", "row": 1, "col": 3, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "thread_id", "type": "int", "key": "fk", "references": "threads.id"}, {"name": "sender_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "kind", "type": "enum"}, {"name": "event_type", "type": "enum"}, {"name": "body", "type": "text"}]},
+    {"id": "thread_read_states", "label": "thread_read_states", "tag": "chat", "row": 2, "col": 3, "attributes": [{"name": "id", "type": "int", "key": "pk"}, {"name": "thread_id", "type": "int", "key": "fk", "references": "threads.id"}, {"name": "user_id", "type": "int", "key": "fk", "references": "users.id"}, {"name": "last_read_at", "type": "timestamptz"}]}
+  ],
+  "relationships": [
+    {"id": "vehicles-users", "from": "vehicles", "to": "users", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "trips-users", "from": "trips", "to": "users", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "trips-vehicles", "from": "trips", "to": "vehicles", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "trips-localities", "from": "trips", "to": "localities", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "localities-departments", "from": "localities", "to": "departments", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "departments-provinces", "from": "departments", "to": "provinces", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "bookings-trips", "from": "bookings", "to": "trips", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "booking_audit_logs-bookings", "from": "booking_audit_logs", "to": "bookings", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "request_decision_events-bookings", "from": "request_decision_events", "to": "bookings", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "ratings-bookings", "from": "ratings", "to": "bookings", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "threads-trips", "from": "threads", "to": "trips", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "messages-threads", "from": "messages", "to": "threads", "fromCardinality": "many", "toCardinality": "one"},
+    {"id": "thread_read_states-threads", "from": "thread_read_states", "to": "threads", "fromCardinality": "many", "toCardinality": "one"}
+  ]
+}

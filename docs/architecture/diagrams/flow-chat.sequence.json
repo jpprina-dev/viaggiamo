@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {"title": "Chat entre pasajero y conductor", "locale": "es", "output": "flow-chat.html", "quality_profile": "showcase"},
+  "participants": [
+    {"id": "passenger", "type": "external", "label": "Pasajero", "sublabel": "Navegador"},
+    {"id": "driver", "type": "external", "label": "Conductor", "sublabel": "Navegador"},
+    {"id": "web", "type": "frontend", "label": "Frontend", "sublabel": "Next.js"},
+    {"id": "api", "type": "backend", "label": "API", "sublabel": "GraphQL"},
+    {"id": "db", "type": "database", "label": "PostgreSQL", "sublabel": "Datos"}
+  ],
+  "segments": [
+    {"from": 164, "to": 318, "label": "Abrir el hilo"},
+    {"from": 342, "to": 532, "label": "Conversar"},
+    {"from": 556, "to": 674, "label": "Recibir"}
+  ],
+  "messages": [
+    {"id": "open", "from": "passenger", "to": "web", "y": 190, "label": "Escribirle al conductor"},
+    {"id": "thread", "from": "web", "to": "api", "y": 226, "label": "thread", "variant": "emphasis"},
+    {"id": "create", "from": "api", "to": "db", "y": 262, "label": "Busca o crea el hilo"},
+    {"id": "read", "from": "web", "to": "api", "y": 298, "label": "markThreadRead"},
+    {"id": "write", "from": "passenger", "to": "web", "y": 368, "label": "Escribe un mensaje"},
+    {"id": "send", "from": "web", "to": "api", "y": 404, "label": "sendMessage", "variant": "emphasis"},
+    {"id": "closed", "from": "api", "to": "web", "y": 440, "label": "Error si está cerrado", "variant": "security"},
+    {"id": "save", "from": "api", "to": "db", "y": 476, "label": "Guarda el mensaje", "variant": "emphasis"},
+    {"id": "warn", "from": "api", "to": "db", "y": 512, "label": "Aviso si hay contacto", "variant": "dashed"},
+    {"id": "open-driver", "from": "driver", "to": "web", "y": 582, "label": "Chatear, en la solicitud"},
+    {"id": "poll", "from": "web", "to": "api", "y": 618, "label": "messages cada 5 s", "variant": "dashed"},
+    {"id": "list", "from": "api", "to": "web", "y": 654, "label": "Mensajes del hilo", "variant": "return"}
+  ]
+}
